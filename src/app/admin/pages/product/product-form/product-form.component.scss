@@ -1,7 +1,15 @@
-.card {
-  border-radius: 1rem;
+.required {
+  color: #dc3545; // rood sterretje voor verplichte velden
+  font-weight: bold;
+  margin-left: 2px;
 }
 
-button:disabled {
-  opacity: 0.7;
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+.text-danger.small {
+  margin-top: 4px;
 }

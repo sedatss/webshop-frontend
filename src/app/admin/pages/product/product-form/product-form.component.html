@@ -4,27 +4,40 @@
       {{ product().productId ? 'Product bewerken' : 'Nieuw product toevoegen' }}
     </h2>
 
-    <form (ngSubmit)="saveProduct()">
+    <form #productForm="ngForm" (ngSubmit)="saveProduct()" novalidate>
       <div class="mb-3">
-        <label class="form-label">Naam</label>
+        <label class="form-label">
+          Naam <span class="required">*</span>
+        </label>
         <input
           type="text"
           class="form-control"
           name="name"
           [(ngModel)]="product().name"
           required
+          #name="ngModel"
         />
+        @if (name.invalid && name.touched) {
+          <div class="text-danger small">Naam is verplicht.</div>
+        }
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Prijs (€)</label>
+        <label class="form-label">
+          Prijs (€) <span class="required">*</span>
+        </label>
         <input
           type="number"
           class="form-control"
           name="price"
           [(ngModel)]="product().price"
           required
+          min="0.01"
+          #price="ngModel"
         />
+        @if (price.invalid && price.touched) {
+          <div class="text-danger small">Voer een geldige prijs in.</div>
+        }
       </div>
 
       <div class="mb-3">
@@ -44,23 +57,30 @@
           class="form-control"
           name="stockAmount"
           [(ngModel)]="product().stockAmount"
+          min="0"
         />
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Categorie</label>
+        <label class="form-label">
+          Categorie <span class="required">*</span>
+        </label>
         <select
           class="form-select"
           name="category"
           [(ngModel)]="product().category"
           [compareWith]="compareCategory"
           required
+          #category="ngModel"
         >
           <option [ngValue]="null">-- Kies een categorie --</option>
           @for (cat of categories(); track cat.categoryId) {
             <option [ngValue]="cat">{{ cat.name }}</option>
           }
         </select>
+        @if (category.invalid && category.touched) {
+          <div class="text-danger small">Kies een categorie.</div>
+        }
       </div>
 
       <div class="mb-3">
@@ -71,7 +91,14 @@
           name="imageUrl"
           [(ngModel)]="product().imageUrl"
           placeholder="Bijv. https://cloudinary.pondigital.solutions/..."
+          pattern="https?://.+"
+          #imageUrl="ngModel"
         />
+        @if (imageUrl.invalid && imageUrl.touched) {
+          <div class="text-danger small">
+            Voer een geldige URL in (begin met http of https).
+          </div>
+        }
       </div>
 
       @if (product().imageUrl) {
@@ -86,19 +113,19 @@
             class="rounded shadow-sm"
             style="object-fit: cover;"
           />
-
         </div>
       }
 
       <div class="d-flex justify-content-between align-items-center mt-4">
-        <a
-          class="btn btn-outline-secondary"
-          routerLink="/admin/products"
-        >
+        <a class="btn btn-outline-secondary" routerLink="/admin/products">
           <i class="bi bi-arrow-left"></i> Terug naar overzicht
         </a>
 
-        <button class="btn btn-primary" type="submit" [disabled]="loading()">
+        <button
+          class="btn btn-primary"
+          type="submit"
+          [disabled]="loading() || productForm.invalid"
+        >
           @if (loading()) {
             <span class="spinner-border spinner-border-sm"></span> Bezig...
           } @else {

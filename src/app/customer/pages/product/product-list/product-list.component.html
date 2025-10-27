@@ -1,16 +1,14 @@
-<div class="container py-4">
-  <div class="container py-4">
-    <div class="d-flex flex-column align-items-start mb-3">
-      <h2 class="fw-bold mb-2">Onze Fietsen</h2>
+<div class="container px-0 py-4">
+  <div class="d-flex flex-column align-items-start mb-3">
+    <h2 class="fw-bold mb-2">Onze Fietsen</h2>
 
-      <select #catSelect class="form-select w-auto" (change)="selectCategory(catSelect.value)">
-        <option value="ALL">Alle categorieën</option>
-        @for (cat of categories(); track cat.categoryId ?? $index) {
-          <option [value]="cat.categoryId">{{ cat.name }}</option>
-        }
-      </select>
-    </div>
-
+    <select #catSelect class="form-select w-auto" (change)="selectCategory(catSelect.value)">
+      <option value="ALL">Alle categorieën</option>
+      @for (cat of categories(); track cat.categoryId ?? $index) {
+        <option [value]="cat.categoryId">{{ cat.name }}</option>
+      }
+    </select>
+  </div>
 
   @if (loading() || catLoading()) {
     <p class="text-center text-muted">Producten worden geladen...</p>
@@ -19,7 +17,7 @@
   } @else if (filteredProducts().length === 0) {
     <p class="text-muted text-center">Geen producten gevonden.</p>
   } @else {
-    <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
       @for (p of filteredProducts(); track p.productId ?? $index) {
         <div class="col">
           <div class="card h-100 shadow-sm hover-card">
@@ -29,15 +27,14 @@
                   [ngSrc]="
                     p.imageUrl
                       ? (isExternalUrl(p.imageUrl)
-                      ? p.imageUrl
-                  : environment.imageBaseUrl + '/' + p.imageUrl)
-                    : '/assets/images/placeholder.jpg'
+                          ? p.imageUrl
+                          : environment.imageBaseUrl + '/' + p.imageUrl)
+                      : '/assets/images/placeholder.jpg'
                   "
                   [alt]="p.name"
                   class="card-img-top fixed-size-img"
                   fill
                 />
-
               </div>
 
               <div class="card-body text-center">
@@ -62,5 +59,4 @@
       }
     </div>
   }
-</div>
 </div>
