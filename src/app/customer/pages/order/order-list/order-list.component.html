@@ -1,0 +1,43 @@
+<div class="container py-5">
+  <h2 class="fw-bold mb-4">Mijn Bestellingen</h2>
+
+  @if (loading()) {
+    <p class="text-muted text-center">Bestellingen worden geladen...</p>
+  } @else if (error()) {
+    <p class="text-danger text-center">{{ error() }}</p>
+  } @else if (orders().length === 0) {
+    <p class="text-muted text-center">Je hebt nog geen bestellingen geplaatst.</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Datum</th>
+          <th>Totaal</th>
+          <th>Aantal producten</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (order of orders(); track order.orderId) {
+            <tr>
+              <td>{{ order.orderId }}</td>
+              <td>{{ order.orderDate ? (order.orderDate | date:'dd-MM-yyyy HH:mm') : '-' }}</td>
+              <td>€ {{ order.total }}</td>
+              <td>{{ order.items.length }}</td>
+              <td>
+                <a
+                  [routerLink]="['/orders', order.orderId]"
+                  class="btn btn-sm btn-outline-primary"
+                >
+                  <i class="bi bi-eye"></i> Details
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

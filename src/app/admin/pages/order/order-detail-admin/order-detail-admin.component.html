@@ -1,0 +1,48 @@
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Bestelling Details</h2>
+    <a routerLink="/admin/orders" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left"></i> Terug naar overzicht
+    </a>
+  </div>
+
+  @if (loading()) {
+    <p class="text-center text-muted">Bestelling wordt geladen...</p>
+  } @else if (error()) {
+    <p class="text-center text-danger">{{ error() }}</p>
+  } @else if (order()) {
+    <div class="card shadow-sm p-4">
+      <h5 class="fw-bold mb-3">Bestelling #{{ order()!.orderId }}</h5>
+      <p>
+        <strong>Klant:</strong> {{ order()!.user.username }}<br />
+        <strong>Totaalbedrag:</strong> € {{ order()!.total.toFixed(2) }}
+      </p>
+
+      <hr />
+
+      <h6 class="fw-bold mb-3">Producten</h6>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+          <tr>
+            <th>Product</th>
+            <th>Prijs</th>
+            <th>Aantal</th>
+            <th>Subtotaal</th>
+          </tr>
+          </thead>
+          <tbody>
+            @for (item of order()!.items; track item.orderItemId) {
+              <tr>
+                <td>{{ item.product.name }}</td>
+                <td>€ {{ item.price.toFixed(2) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>€ {{ (item.price * item.quantity).toFixed(2) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

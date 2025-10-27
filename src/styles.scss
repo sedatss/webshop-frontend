@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bs-primary: #007bff;
+  --bs-secondary: #6c757d;
+  --bs-warning: #ffc107;
+  --bs-dark: #212529;
+  --bs-light: #f8f9fa;
+}
+
+body {
+  background-color: var(--bs-light);
+  color: var(--bs-dark);
+  font-family: "Roboto", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+}
+
+.img-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  background-color: #fff;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.fixed-size-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 0.5rem;
+}

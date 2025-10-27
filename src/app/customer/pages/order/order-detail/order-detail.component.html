@@ -1,0 +1,49 @@
+<div class="container py-5">
+  <h2 class="fw-bold mb-4">Bestelgegevens</h2>
+
+  @if (loading()) {
+    <p class="text-muted text-center">Bestelling wordt geladen...</p>
+  } @else if (error()) {
+    <p class="text-danger text-center">{{ error() }}</p>
+  } @else if (order()) {
+    <div class="card shadow-sm p-4 mb-4">
+      <h4 class="fw-bold">Bestelling #{{ order()?.orderId }}</h4>
+      <p class="text-muted mb-2">
+        <i class="bi bi-calendar-event"></i>
+        {{ order()?.orderDate ? (order()?.orderDate | date:'dd-MM-yyyy HH:mm') : 'Onbekend' }}
+      </p>
+      <p class="text-muted mb-0">
+        <i class="bi bi-person"></i>
+        Klant: {{ order()?.user?.username ?? 'Gast' }}
+      </p>
+    </div>
+
+    <table class="table align-middle">
+      <thead class="table-light">
+      <tr>
+        <th>Product</th>
+        <th>Prijs</th>
+        <th>Aantal</th>
+        <th>Subtotaal</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (item of order()?.items ?? []; track item.orderItemId) {
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>€ {{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>€ {{ item.price * item.quantity }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="text-end mt-4">
+      <h5 class="fw-bold">Totaal: € {{ order()?.total }}</h5>
+      <a routerLink="/orders" class="btn btn-outline-secondary mt-3">
+        <i class="bi bi-arrow-left"></i> Terug naar overzicht
+      </a>
+    </div>
+  }
+</div>

@@ -1,0 +1,60 @@
+<div class="container py-5" style="max-width: 500px;">
+  <h2 class="fw-bold mb-4 text-center">Registreren</h2>
+
+  <form (ngSubmit)="register()" class="card p-4 shadow-sm">
+    <div class="mb-3">
+      <label for="username" class="form-label">Gebruikersnaam</label>
+      <input
+        type="text"
+        id="username"
+        class="form-control"
+        [(ngModel)]="username"
+        name="username"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Wachtwoord</label>
+      <input
+        type="password"
+        id="password"
+        class="form-control"
+        [(ngModel)]="password"
+        name="password"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="confirmPassword" class="form-label">Bevestig wachtwoord</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        class="form-control"
+        [(ngModel)]="confirmPassword"
+        name="confirmPassword"
+        required
+      />
+    </div>
+
+    <button
+      class="btn btn-primary w-100"
+      type="submit"
+      [disabled]="loading()"
+    >
+      {{ loading() ? 'Registreren...' : 'Account aanmaken' }}
+    </button>
+
+    @if (message()) {
+      <p class="mt-3 text-center" [ngClass]="{'text-success': message()?.includes('✅'), 'text-danger': message()?.includes('❌')}">
+        {{ message() }}
+      </p>
+    }
+  </form>
+
+  <p class="mt-3 text-center">
+    Heb je al een account?
+    <a routerLink="/login" class="text-decoration-none fw-semibold">Inloggen</a>
+  </p>
+</div>

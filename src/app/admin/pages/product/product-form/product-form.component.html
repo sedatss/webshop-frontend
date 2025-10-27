@@ -1,0 +1,121 @@
+<div class="container py-5 d-flex justify-content-center">
+  <div class="card shadow-sm p-4 w-100" style="max-width: 600px;">
+    <h2 class="fw-bold text-center mb-4">
+      {{ product().productId ? 'Product bewerken' : 'Nieuw product toevoegen' }}
+    </h2>
+
+    <form (ngSubmit)="saveProduct()">
+      <div class="mb-3">
+        <label class="form-label">Naam</label>
+        <input
+          type="text"
+          class="form-control"
+          name="name"
+          [(ngModel)]="product().name"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Prijs (€)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="price"
+          [(ngModel)]="product().price"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Beschrijving</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          name="description"
+          [(ngModel)]="product().description"
+        ></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Voorraad</label>
+        <input
+          type="number"
+          class="form-control"
+          name="stockAmount"
+          [(ngModel)]="product().stockAmount"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Categorie</label>
+        <select
+          class="form-select"
+          name="category"
+          [(ngModel)]="product().category"
+          [compareWith]="compareCategory"
+          required
+        >
+          <option [ngValue]="null">-- Kies een categorie --</option>
+          @for (cat of categories(); track cat.categoryId) {
+            <option [ngValue]="cat">{{ cat.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Afbeelding-URL</label>
+        <input
+          type="text"
+          class="form-control"
+          name="imageUrl"
+          [(ngModel)]="product().imageUrl"
+          placeholder="Bijv. https://cloudinary.pondigital.solutions/..."
+        />
+      </div>
+
+      @if (product().imageUrl) {
+        <div class="text-center mb-3">
+          <img
+            [ngSrc]="isExternalUrl(product().imageUrl)
+              ? (product().imageUrl ?? '')
+              : environment.imageBaseUrl + '/' + (product().imageUrl ?? '')"
+            [alt]="product().name ?? 'Product'"
+            width="250"
+            height="150"
+            class="rounded shadow-sm"
+            style="object-fit: cover;"
+          />
+
+        </div>
+      }
+
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <a
+          class="btn btn-outline-secondary"
+          routerLink="/admin/products"
+        >
+          <i class="bi bi-arrow-left"></i> Terug naar overzicht
+        </a>
+
+        <button class="btn btn-primary" type="submit" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner-border spinner-border-sm"></span> Bezig...
+          } @else {
+            <i class="bi bi-save"></i> Opslaan
+          }
+        </button>
+      </div>
+
+      @if (message()) {
+        <p
+          class="mt-3 text-center"
+          [class.text-success]="message()?.startsWith('✅')"
+          [class.text-danger]="message()?.startsWith('❌')"
+        >
+          {{ message() }}
+        </p>
+      }
+    </form>
+  </div>
+</div>

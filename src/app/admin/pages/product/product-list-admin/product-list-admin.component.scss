@@ -1,0 +1,19 @@
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+th.sortable:hover {
+  color: #0d6efd;
+}
+
+th.sortable i {
+  font-size: 0.9rem;
+  transition: opacity 0.2s ease;
+}
+
+.table th {
+  vertical-align: middle;
+}

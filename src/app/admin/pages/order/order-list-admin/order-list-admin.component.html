@@ -1,0 +1,54 @@
+<div class="container py-4">
+  <h2 class="fw-bold mb-4">Bestellingen</h2>
+
+  @if (loading()) {
+    <p class="text-muted text-center">Bestellingen worden geladen...</p>
+  } @else if (error()) {
+    <p class="text-danger text-center">{{ error() }}</p>
+  } @else if (orders().length === 0) {
+    <p class="text-muted text-center">Nog geen bestellingen.</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>datum</th>
+          <th>Gebruiker</th>
+          <th>Aantal producten</th>
+          <th>Totaal</th>
+          <th>Acties</th>
+        </tr>
+        </thead>
+
+        <tbody>
+          @for (o of orders(); track o.orderId) {
+            <tr>
+              <td>{{ o.orderId }}</td>
+              <td>{{ o.orderDate ? (o.orderDate | date:'dd-MM-yyyy HH:mm') : '-' }}</td>
+              <td>{{ o.user.username }}</td>
+              <td>{{ o.items.length  }}</td>
+              <td>€ {{ o.total.toFixed(2) }}</td>
+              <td>
+                <div class="btn-group">
+                  <a
+                    class="btn btn-sm btn-outline-secondary"
+                    [routerLink]="['/admin/orders', o.orderId]"
+                  >
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="deleteOrder(o.orderId)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

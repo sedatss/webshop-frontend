@@ -1,0 +1,104 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/">FietsenWebshop</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products">Producten</a>
+        </li>
+
+        <li class="nav-item position-relative">
+          <a class="nav-link" routerLink="/cart">
+            <i class="bi bi-cart"></i> Winkelmand
+            @if (cartCount() > 0) {
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark cart-badge"
+                >
+                {{ cartCount() }}
+              </span>
+            }
+          </a>
+        </li>
+
+        @if (role === 'CUSTOMER') {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/orders">
+              <i class="bi bi-box-seam"></i> Mijn bestellingen
+            </a>
+          </li>
+        }
+
+        @if (role === 'ADMIN') {
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle d-flex align-items-center gap-1"
+              href="#"
+              id="adminDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-gear-fill"></i> Admin
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="adminDropdown">
+              <li>
+                <a class="dropdown-item" routerLink="/admin/products">
+                  <i class="bi bi-box"></i> Producten beheren
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/admin/orders">
+                  <i class="bi bi-receipt"></i> Bestellingen beheren
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/admin/products/new">
+                  <i class="bi bi-plus-circle"></i> Nieuw product
+                </a>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item text-danger" (click)="logout()">
+                  <i class="bi bi-box-arrow-right"></i> Uitloggen
+                </a>
+              </li>
+            </ul>
+          </li>
+        }
+
+        <li class="nav-item ms-3 d-flex align-items-center gap-2">
+          @if (!isLoggedIn) {
+            <a routerLink="/login" class="btn btn-outline-light btn-sm">
+              <i class="bi bi-box-arrow-in-right"></i> Inloggen
+            </a>
+
+            <a routerLink="/register" class="btn btn-light btn-sm text-primary fw-semibold">
+              <i class="bi bi-person-plus"></i> Registreren
+            </a>
+          } @else {
+            <button
+              class="btn btn-light btn-sm text-primary fw-semibold"
+              (click)="logout()"
+            >
+              <i class="bi bi-box-arrow-right"></i> Uitloggen
+            </button>
+          }
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

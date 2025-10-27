@@ -1,0 +1,139 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Beheer Producten</h2>
+    <a routerLink="/admin/products/new" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i> Nieuw product
+    </a>
+  </div>
+
+  @if (loading()) {
+    <p class="text-muted text-center">Producten worden geladen...</p>
+  } @else if (error()) {
+    <p class="text-danger text-center">{{ error() }}</p>
+  } @else if (sortedProducts().length === 0) {
+    <p class="text-muted text-center">Geen producten gevonden.</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+          <th (click)="toggleSort('id')" class="sortable">
+              <span class="d-flex align-items-center">
+                #
+                @if (sortBy() === 'id') {
+                  <i
+                    class="bi ms-1"
+                    [ngClass]="{
+                      'bi-caret-up-fill text-primary': sortDirection() === 'asc',
+                      'bi-caret-down-fill text-primary': sortDirection() === 'desc'
+                    }"
+                  ></i>
+                } @else {
+                  <i class="bi bi-arrow-down-up ms-1 text-muted opacity-50"></i>
+                }
+              </span>
+          </th>
+
+          <th (click)="toggleSort('name')" class="sortable">
+              <span class="d-flex align-items-center">
+                Naam
+                @if (sortBy() === 'name') {
+                  <i
+                    class="bi ms-1"
+                    [ngClass]="{
+                      'bi-caret-up-fill text-primary': sortDirection() === 'asc',
+                      'bi-caret-down-fill text-primary': sortDirection() === 'desc'
+                    }"
+                  ></i>
+                } @else {
+                  <i class="bi bi-arrow-down-up ms-1 text-muted opacity-50"></i>
+                }
+              </span>
+          </th>
+
+          <th (click)="toggleSort('price')" class="sortable">
+              <span class="d-flex align-items-center">
+                Prijs
+                @if (sortBy() === 'price') {
+                  <i
+                    class="bi ms-1"
+                    [ngClass]="{
+                      'bi-caret-up-fill text-primary': sortDirection() === 'asc',
+                      'bi-caret-down-fill text-primary': sortDirection() === 'desc'
+                    }"
+                  ></i>
+                } @else {
+                  <i class="bi bi-arrow-down-up ms-1 text-muted opacity-50"></i>
+                }
+              </span>
+          </th>
+
+          <th (click)="toggleSort('stock')" class="sortable">
+              <span class="d-flex align-items-center">
+                Voorraad
+                @if (sortBy() === 'stock') {
+                  <i
+                    class="bi ms-1"
+                    [ngClass]="{
+                      'bi-caret-up-fill text-primary': sortDirection() === 'asc',
+                      'bi-caret-down-fill text-primary': sortDirection() === 'desc'
+                    }"
+                  ></i>
+                } @else {
+                  <i class="bi bi-arrow-down-up ms-1 text-muted opacity-50"></i>
+                }
+              </span>
+          </th>
+
+          <th (click)="toggleSort('category')" class="sortable">
+              <span class="d-flex align-items-center">
+                Categorie
+                @if (sortBy() === 'category') {
+                  <i
+                    class="bi ms-1"
+                    [ngClass]="{
+                      'bi-caret-up-fill text-primary': sortDirection() === 'asc',
+                      'bi-caret-down-fill text-primary': sortDirection() === 'desc'
+                    }"
+                  ></i>
+                } @else {
+                  <i class="bi bi-arrow-down-up ms-1 text-muted opacity-50"></i>
+                }
+              </span>
+          </th>
+
+          <th>Acties</th>
+        </tr>
+        </thead>
+
+        <tbody>
+          @for (p of sortedProducts(); track p.productId) {
+            <tr>
+              <td>{{ p.productId }}</td>
+              <td>{{ p.name }}</td>
+              <td>€ {{ p.price }}</td>
+              <td>{{ p.stockAmount }}</td>
+              <td>{{ p.category?.name ?? '-' }}</td>
+              <td>
+                <div class="btn-group">
+                  <a
+                    class="btn btn-sm btn-outline-secondary"
+                    [routerLink]="['/admin/products/edit', p.productId]"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="deleteProduct(p.productId)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,65 @@
+<div class="container py-4">
+  <div class="container py-4">
+    <div class="d-flex flex-column align-items-start mb-3">
+      <h2 class="fw-bold mb-2">Onze Fietsen</h2>
+
+      <select #catSelect class="form-select w-auto" (change)="selectCategory(catSelect.value)">
+        <option value="ALL">Alle categorieën</option>
+        @for (cat of categories(); track cat.categoryId ?? $index) {
+          <option [value]="cat.categoryId">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+
+
+  @if (loading() || catLoading()) {
+    <p class="text-center text-muted">Producten worden geladen...</p>
+  } @else if (error() || catError()) {
+    <p class="text-danger text-center">{{ error() || catError() }}</p>
+  } @else if (filteredProducts().length === 0) {
+    <p class="text-muted text-center">Geen producten gevonden.</p>
+  } @else {
+    <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+      @for (p of filteredProducts(); track p.productId ?? $index) {
+        <div class="col">
+          <div class="card h-100 shadow-sm hover-card">
+            <a [routerLink]="['/products', p.productId]" class="text-decoration-none text-dark">
+              <div class="img-wrapper">
+                <img
+                  [ngSrc]="
+                    p.imageUrl
+                      ? (isExternalUrl(p.imageUrl)
+                      ? p.imageUrl
+                  : environment.imageBaseUrl + '/' + p.imageUrl)
+                    : '/assets/images/placeholder.jpg'
+                  "
+                  [alt]="p.name"
+                  class="card-img-top fixed-size-img"
+                  fill
+                />
+
+              </div>
+
+              <div class="card-body text-center">
+                <h5 class="card-title">{{ p.name }}</h5>
+                <p class="card-text text-muted">€ {{ p.price }}</p>
+              </div>
+            </a>
+
+            <div class="card-footer bg-white border-0 text-center pb-3">
+              @if (isInCart(p.productId)) {
+                <button class="btn btn-success w-100" disabled>
+                  <i class="bi bi-check-circle"></i> Toegevoegd
+                </button>
+              } @else {
+                <button class="btn btn-primary w-100" (click)="addToCart(p)">
+                  <i class="bi bi-cart-plus"></i> In winkelmand
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
