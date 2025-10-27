@@ -42,7 +42,6 @@ export class AuthService {
 
       await this.router.navigate([redirectTo]);
     } catch (err: any) {
-      console.error('Login mislukt:', err);
       const status = err?.status ?? 0;
       if (status === 401) throw new Error('Invalid username or password.');
       else throw new Error('Server error while logging in.');

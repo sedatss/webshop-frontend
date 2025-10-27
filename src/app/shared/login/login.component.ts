@@ -42,7 +42,7 @@ export class LoginComponent {
       this.loading.set(true);
       this.message.set(null);
       await this.authService.login(this.username, this.password, this.redirectTo);
-      this.message.set('✅ Inloggen gelukt!');
+      this.message.set('Inloggen gelukt!');
     } catch (err: any) {
       this.message.set(err.message || 'Inloggen mislukt.');
     } finally {

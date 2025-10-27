@@ -40,8 +40,7 @@ export class OrderDetailComponent {
       const data = await this.orderService.fetchOrderById(id);
       this.order.set(data);
     } catch (err) {
-      console.error('Fout bij ophalen van bestelling:', err);
-      this.error.set('Kon bestelling niet laden.');
+      this.error.set('could not pick up order');
     } finally {
       this.loading.set(false);
     }

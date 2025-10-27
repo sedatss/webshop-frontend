@@ -76,10 +76,10 @@ export class ProductFormComponent {
     try {
       if (this.product().productId) {
         await this.productService.updateProduct(this.product() as Product);
-        this.message.set('Product updated');
+        this.message.set('Product aangepast');
       } else {
         await this.productService.addProduct(this.product());
-        this.message.set('Product added');
+        this.message.set('Product toegevoegd');
       }
 
       setTimeout(() => this.router.navigate(['/admin/products']), 1000);
@@ -94,7 +94,7 @@ export class ProductFormComponent {
       });
     } catch (err) {
       console.error(err);
-      this.message.set('Error while saving product');
+      this.message.set('Fout bij opslaan product');
     } finally {
       this.loading.set(false);
     }

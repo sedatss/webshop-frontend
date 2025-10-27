@@ -1,4 +1,4 @@
-import { Component, Signal, WritableSignal, signal, effect } from '@angular/core';
+import { Component, Signal, WritableSignal, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartItem } from '../../../core/models/cart-item.model';
 import { CartService } from '../../../core/services/cart.service';
@@ -74,7 +74,6 @@ export class CartComponent {
       this.cartService.clearCart();
       setTimeout(() => this.message.set(null), 4000);
     } catch (err) {
-      console.error('Fout bij plaatsen bestelling:', err);
       this.message.set('Er is iets misgegaan bij het plaatsen van je bestelling.');
       setTimeout(() => this.message.set(null), 4000);
     } finally {

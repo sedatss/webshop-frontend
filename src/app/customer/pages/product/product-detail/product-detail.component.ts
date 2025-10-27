@@ -59,7 +59,6 @@ export class ProductDetailComponent {
         this.error.set('Product niet gevonden');
       }
     } catch (err) {
-      console.error('Fout bij ophalen product:', err);
       this.error.set('Er ging iets mis bij het laden van het product.');
     } finally {
       this.loading.set(false);
@@ -82,7 +81,7 @@ export class ProductDetailComponent {
     if (!url) return false;
     try {
       const parsed = new URL(url);
-      return parsed.protocol === 'https:'; // alleen veilige https-URLs
+      return parsed.protocol === 'https:';
     } catch {
       return false;
     }
