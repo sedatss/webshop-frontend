@@ -23,7 +23,6 @@ export class RegisterComponent {
   constructor(
     private readonly authService: AuthService,
     private readonly route: ActivatedRoute,
-    private readonly router: Router
   ) {
     const redirectParam = this.route.snapshot.queryParamMap.get('redirect');
     if (redirectParam) {

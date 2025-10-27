@@ -42,7 +42,7 @@ export class OrderService {
         this.orders.set(data);
         this.loading.set(false);
       },
-      error: (err) => {
+      error: () => {
         this.error.set('Failed picking up orders');
         this.loading.set(false);
       }
